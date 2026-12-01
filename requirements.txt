@@ -3,3 +3,5 @@ openai
 python-dotenv
 jinja2
 chromadb
+fastapi
+uvicorn
