@@ -116,6 +116,20 @@ class Policychunk(BaseModel):
     # how strongly reasoning confirms that the fragment applies to the request (0-100);
     # None until PolicyMatcher.reasoning fills it
     reason_percentage: float | None = Field(default=None, ge=0, le=100)
+    reason: str | None = None  # short justification of reason_percentage, for audit/debugging
+
+
+class ChunkRelevance(BaseModel):
+    """LLM verdict for one fragment. No defaults or constraints here, so the model
+    stays compatible with strict structured output; PolicyMatcher validates it."""
+    fragment: int  # number of the fragment as shown in the prompt (1-based)
+    relevance: int  # 0-100: how much the fragment applies to the client's request
+    reason: str  # one short sentence
+
+
+class RelevanceAssessment(BaseModel):
+    """LLM response: one verdict per fragment sent for assessment."""
+    assessments: list[ChunkRelevance]
 
 class ServiceResponse(BaseModel):
   classification: InputClassificationModel
