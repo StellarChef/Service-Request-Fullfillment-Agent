@@ -1,0 +1,17 @@
+name: service-request-agent
+
+services:
+  api:
+    build: .
+    ports:
+      - "${API_HOST_PORT:-8001}:8000"  # host port 8000 is used by another project
+    # OPENAI_API_KEY and Chroma Cloud credentials (CHROMA_TENANT / CHROMA_DATABASE / CHROMA_API_KEY) come from .env
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
