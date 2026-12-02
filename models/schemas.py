@@ -131,9 +131,16 @@ class RelevanceAssessment(BaseModel):
     """LLM response: one verdict per fragment sent for assessment."""
     assessments: list[ChunkRelevance]
 
+class EmailReply(BaseModel):
+    """LLM response (structured output): the e-mail sent back to the sender.
+    No defaults/constraints so it stays valid for strict structured output."""
+    subject: str
+    body: str
+
 class ServiceResponse(BaseModel):
-  classification: InputClassificationModel
-  matched_policies: list[Policychunk]
-  reply: str
-  flagged: bool
+    """Result of the whole pipeline (AIService.handle_request)."""
+    classification: InputClassificationModel | None = None  # None when blocked before classification
+    matched_policies: list[Policychunk] = Field(default_factory=list)  # fragments the reply relied on
+    reply: EmailReply | None = None  # None when no reply should be sent (e.g. SPAM)
+    flagged: bool = False  # injection attempt or a probe of the system's rules
 
