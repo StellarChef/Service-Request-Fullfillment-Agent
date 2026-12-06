@@ -11,7 +11,9 @@ PROMPTS_DIR = BASE_DIR / "AI" / "prompts"
 
 CHROMA_TENANT = os.getenv("CHROMA_TENANT")
 CHROMA_DATABASE = os.getenv("CHROMA_DATABASE")
-CHROMA_API_KEY = os.getenv("CHROMA_API_KEY")
+# CHROMADB_API_KEY accepted as an alias. Tenant and database may stay empty:
+# Chroma Cloud resolves them from a database-scoped API key.
+CHROMA_API_KEY = os.getenv("CHROMA_API_KEY") or os.getenv("CHROMADB_API_KEY")
 
 COMPANY_POLICIES_COLLECTION = "company-policies"
 RESPONSE_POLICIES_COLLECTION = "response-policies"
