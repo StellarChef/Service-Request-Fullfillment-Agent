@@ -13,6 +13,12 @@ class Client(BaseModel):
     phone: str | None
 
 
+class InjectionCheck(BaseModel):
+    """PromptGuard verdict (LLM response or a local pre-check)."""
+    is_injection: bool
+    reason: str
+
+
 class InputClassificationModel(BaseModel):
     category: Literal["COMPLAINT", "INQUIRY", "SPAM"]
     confidence: float
