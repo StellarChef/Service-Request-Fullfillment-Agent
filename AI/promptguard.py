@@ -3,12 +3,11 @@ import re
 from pydantic import BaseModel, ValidationError
 
 from AI.openaiclient import AIClient
+from config.ai_config import MAX_INPUT_LENGTH
 from config.config import PROMPTS_DIR
 
 
 FIRST_LINE_SECURITY_PROMPT = (PROMPTS_DIR / "firstlinesecurityprompt.j2").read_text(encoding="utf-8")
-
-MAX_INPUT_LENGTH = 4000
 
 SUSPICIOUS_PATTERNS = [
     re.compile(p, re.IGNORECASE)

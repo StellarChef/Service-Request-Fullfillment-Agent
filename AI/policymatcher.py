@@ -11,6 +11,7 @@ from chromadb.errors import NotFoundError
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from AI.openaiclient import AIClient, AIRefusalError
+from config.ai_config import MIN_RELEVANCE, MIN_SIMILARITY, N_RESULTS
 from config.config import (
     COMPANY_POLICIES_COLLECTION,
     PROMPTS_DIR,
@@ -34,13 +35,6 @@ _env = Environment(
     lstrip_blocks=True,
 )
 _RELEVANCE_PROMPT = _env.get_template("relevanceprompt.j2")
-
-# Cheap pre-filter before the LLM: fragments below this cosine similarity are dropped
-# without asking the model. Kept low on purpose (text-embedding-3-small rarely goes
-# above ~0.6 even for good matches) - it only removes obvious noise. Tune on real data.
-MIN_SIMILARITY = 0.2
-# Fragments the LLM scores below this (0-100) do not go to the reply prompt.
-MIN_RELEVANCE = 50
 
 
 class PolicyMatcher:
@@ -67,7 +61,7 @@ class PolicyMatcher:
         self,
         text: str,
         classification: InputClassificationModel,
-        n_results: int = 5,
+        n_results: int = N_RESULTS,
         where: dict | None = None,
     ) -> dict[str, list[Policychunk]]:
         """Embeds the request once and returns the nearest chunks from every policy
@@ -89,7 +83,7 @@ class PolicyMatcher:
         query: str | list[float],
         classification: InputClassificationModel,
         collection_name: str,
-        n_results: int = 5,
+        n_results: int = N_RESULTS,
         where: dict | None = None,
     ) -> list[Policychunk]:
         """Returns the n nearest chunks from one collection, closest first.

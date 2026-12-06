@@ -3,12 +3,10 @@ from typing import TypeVar
 from openai import OpenAI
 from pydantic import BaseModel
 
+from config.ai_config import CHAT_MODEL, EMBEDDING_MODEL
 from config.config import env
 
-CHAT_MODEL = "gpt-6-luna"
-EMBEDDING_MODEL = "text-embedding-3-small"
-
-T = TypeVar("T", bound=BaseModel)
+T =TypeVar("T", bound=BaseModel)
 
 
 class AIRefusalError(Exception):

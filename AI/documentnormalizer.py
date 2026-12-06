@@ -8,6 +8,7 @@ import re
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from config.ai_config import MAX_LABEL_CHARS, WINDOW_LINES
 from config.config import PROMPTS_DIR
 from models.schemas import (
     CanonicalDocument,
@@ -16,9 +17,6 @@ from models.schemas import (
     DocumentMetadata,
     DocumentSegmentation,
 )
-
-WINDOW_LINES = 300
-MAX_LABEL_CHARS = 120
 
 _env = Environment(
     loader=FileSystemLoader(PROMPTS_DIR),
