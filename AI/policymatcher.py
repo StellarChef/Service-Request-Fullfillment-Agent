@@ -21,9 +21,9 @@ from config.config import (
 from models.schemas import InputClassificationModel, Policychunk, RelevanceAssessment
 
 if TYPE_CHECKING:
-    # imported for the type hint only: database.connection opens the Chroma Cloud
+    # imported for the type hint only: database.chroma.connection opens the Chroma Cloud
     # client on import, which would make this module unusable offline (tests)
-    from database.pgdb import Database
+    from database.chroma.vector_store import Database
 
 
 logger = logging.getLogger(__name__)

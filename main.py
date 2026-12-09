@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from database.connection import client as chroma_client
+from database.chroma.connection import client as chroma_client
 
 __version__ = "0.0.1"
 
@@ -24,7 +24,7 @@ def build_service():
     from AI.openaiservice import AIService
     from AI.policymatcher import PolicyMatcher
     from AI.promptguard import PromptGuard
-    from database.pgdb import Database
+    from database.chroma.vector_store import Database
 
     client = AIClient()
     return AIService(client, PromptGuard(client), AIClassification(client), PolicyMatcher(client, Database()))
