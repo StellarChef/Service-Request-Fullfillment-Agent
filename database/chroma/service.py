@@ -2,7 +2,7 @@ import traceback
 from pathlib import Path
 
 from config.config import BASE_DIR, RESPONSE_POLICIES_COLLECTION
-from database.pgdb import Database
+from database.chroma.vector_store import Database
 from models.schemas import DocumentMetadata
 
 POLICY_FILE = BASE_DIR / "policies" / "communication_procedures.md"
