@@ -3,6 +3,8 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
+# --- Input: the sender and the request ---
+
 class ClientInput(BaseModel):
     textclient: str
 
@@ -13,17 +15,24 @@ class Client(BaseModel):
     phone: str | None
 
 
+# --- Step 1: guard (AI/promptguard.py) ---
+
 class InjectionCheck(BaseModel):
     """PromptGuard verdict (LLM response or a local pre-check)."""
     is_injection: bool
     reason: str
 
 
+# --- Step 2: classification (AI/clasification.py) ---
+
 class InputClassificationModel(BaseModel):
     category: Literal["COMPLAINT", "INQUIRY", "SPAM"]
     confidence: float
     language: str
     flagged: bool
+
+
+# --- Documents / ingestion (AI/documentnormalizer.py, AI/chunker.py, database/pgdb.py) ---
 
 class DocumentMetadata(BaseModel):
     """Document-level description required for every document added to the vector DB.
@@ -112,6 +121,8 @@ class CanonicalDocument(BaseModel):
         return "\n".join(out)
 
 
+# --- Step 3: policy matching (AI/policymatcher.py) ---
+
 class Policychunk(BaseModel):
     id: str
     text: str
@@ -137,11 +148,15 @@ class RelevanceAssessment(BaseModel):
     """LLM response: one verdict per fragment sent for assessment."""
     assessments: list[ChunkRelevance]
 
+
+# --- Step 4: reply and pipeline result (AI/openaiservice.py) ---
+
 class EmailReply(BaseModel):
     """LLM response (structured output): the e-mail sent back to the sender.
     No defaults/constraints so it stays valid for strict structured output."""
     subject: str
     body: str
+
 
 class ServiceResponse(BaseModel):
     """Result of the whole pipeline (AIService.handle_request)."""
